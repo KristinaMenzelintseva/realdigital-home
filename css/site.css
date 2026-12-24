@@ -266,8 +266,19 @@ a {
   text-align: center;
   display: grid;
   align-items: center;
-  min-height: min(680px, calc(100svh - 76px));
-  padding-block: clamp(72px, 8vw, 112px);
+  min-height: 85vh;
+  padding-block: 40px;
+}
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 497px;
+    padding-block: 100px;
+  }
+}
+@media (max-width: 767px) {
+  .hero {
+    min-height: 718px;
+  }
 }
 .hero video {
   position: absolute;
