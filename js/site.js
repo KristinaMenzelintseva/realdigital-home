@@ -39,33 +39,39 @@
   }
   mark();
 
-  // Recent work
-  const reel = $(".reel");
-  const slide = (dir) => reel.scrollBy({ left: dir * Math.max(260, reel.clientWidth * 0.6), behavior });
-  $(".wprev").addEventListener("click", () => slide(-1));
-  $(".wnext").addEventListener("click", () => slide(1));
-
-  // Client quotes
-  const rail = $(".rail"),
-    slides = [...rail.children],
-    count = $(".count");
-  const index = () => Math.round(rail.scrollLeft / rail.clientWidth);
-  const show = (i) => rail.scrollTo({ left: ((i + slides.length) % slides.length) * rail.clientWidth, behavior });
-  const label = () => {
-    count.textContent = `${index() + 1} of ${slides.length}`;
-  };
-  $(".prev").addEventListener("click", () => show(index() - 1));
-  $(".next").addEventListener("click", () => show(index() + 1));
-  rail.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") {
+  // Sliders: client quotes and recent work
+  document.querySelectorAll(".slider").forEach((box) => {
+    const rail = $(".rail", box);
+    const dots = [...box.querySelectorAll(".dots i")];
+    const step = () => {
+      const [a, b] = rail.children;
+      const perView = Math.max(1, Math.round(rail.clientWidth / (b.offsetLeft - a.offsetLeft)));
+      return (b.offsetLeft - a.offsetLeft) * perView;
+    };
+    const move = (dir) => {
+      const end = rail.scrollWidth - rail.clientWidth;
+      const at = rail.scrollLeft;
+      const left = dir > 0 && at >= end - 4 ? 0 : dir < 0 && at <= 4 ? end : at + dir * step();
+      rail.scrollTo({ left, behavior });
+    };
+    const mark = () => {
+      const now = Math.round(rail.scrollLeft / rail.clientWidth);
+      dots.forEach((dot, i) => dot.classList.toggle("on", i === now));
+    };
+    $(".prev", box).addEventListener("click", () => move(-1));
+    $(".next", box).addEventListener("click", () => move(1));
+    rail.addEventListener("keydown", (e) => {
+      if (e.target !== rail || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
       e.preventDefault();
-      show(index() - 1);
-    }
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      show(index() + 1);
-    }
+      move(e.key === "ArrowRight" ? 1 : -1);
+    });
+    rail.addEventListener("scroll", mark, { passive: true });
+    mark();
   });
-  rail.addEventListener("scroll", label, { passive: true });
-  label();
+
+  // The red dot makes one lap each time the audit diagram comes into view
+  const orbit = $(".orbit");
+  new IntersectionObserver(([entry]) => orbit.classList.toggle("run", entry.isIntersecting), {
+    threshold: 0.4,
+  }).observe(orbit);
 }

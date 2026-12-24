@@ -16,8 +16,9 @@ python3 -m http.server 8000
 | --- | --- |
 | `index.html` | All page content |
 | `css/site.css` | Styles. Colours are variables at the top; the red is `--red` |
-| `js/site.js` | Mobile menu, hero video pause, work and quote sliders |
+| `js/site.js` | Mobile menu, hero video pause, quote and project sliders, audit diagram |
 | `img/`, `video/` | Images and the hero video from realdigital.tw |
+| `img/map.svg` | Background map, drawn from public-domain Natural Earth data |
 | `fonts/` | TeX Gyre Heros, used where the device has no Helvetica |
 
 ## Hosting
