@@ -266,18 +266,18 @@ a {
   text-align: center;
   display: grid;
   align-items: center;
-  min-height: 85vh;
+  min-height: 68vh;
   padding-block: 40px;
 }
 @media (max-width: 1024px) {
   .hero {
-    min-height: 497px;
-    padding-block: 100px;
+    min-height: 398px;
+    padding-block: 40px;
   }
 }
 @media (max-width: 767px) {
   .hero {
-    min-height: 718px;
+    min-height: 574px;
   }
 }
 .hero video {
